@@ -1,6 +1,7 @@
 ### Prerequisites
 * This repo, cloned into a dev environment as Labs5:
 ```bash
+cd ~
 git clone https://github.com/qa-tech-training/BOAQAAIP_DAY5_LABS.git Labs5
 ```
 
@@ -22,7 +23,8 @@ By the end of this lab, you will have:
 ```bash
 cd ~/Labs5/PY09
 ```
-and expand this directory in the VSCode file explorer.
+and expand this directory in the VSCode file explorer.  
+
 2. Inintialise a new virtual environment:
 ```bash
 python3 -m venv venv
@@ -38,6 +40,7 @@ source venv/bin/activate
     15.0
 ```
 These are usage examples which will be included in any generated documentation. Documentation testing ensures that these usage examples work and give the expected result. 
+
 6. Add the following to *test_calculator.py*:
 ```python
 import calculator
@@ -54,6 +57,7 @@ if __name__ == '__main__':
 ./test_calculator.py
 ```
 Expect no output - by default, doctest takes the approach of 'no news is good news'.
+
 8. Doctest can be made more chatty by adding the `-v` (verbose) flag:
 ```bash
 ./test_calculator.py -v
@@ -64,6 +68,7 @@ Expect no output - by default, doctest takes the approach of 'no news is good ne
 
 ##### Implementing Unit Tests
 Whilst documentation testing is a good form of _sanity testing_, it tests the correctness of our documentation moreso than testing that our code conforms to requirements. For this, we need additional forms of _functional testing_. The simplest form of testing is _unit testing_.
+
 10. In your test_calculator script, add the following in addition to the existing content:
 ```python
 import unittest
@@ -76,6 +81,7 @@ and add the following to the if-name-main block:
 unittest.main()
 ```
 The built-in unittest library provides a base class for test cases. Any class inheriting from this base class will have all methods prefixed with `test_` collected and executed by unittest.main. 
+
 11. Execute the test script again, and observe the additional test output:
 ```bash
 ./test_calculator.py # omitting the -v flag will suppress doctest output and make unittest output more obvious.
@@ -102,6 +108,7 @@ def test_vat_calc_calculate_total():
 venv/bin/python3 -m pytest
 ```
 Observe that pytest gives a much more helpful breakdown of the test results. Pytest can also optionally report on _coverage_ - i.e. the percentage of the code which has been tested. 
+
 16. Re-run pytest with coverage reporting enabled for the calculator module:
 ```bash
 venv/bin/python3 -m pytest --cov=calculator
@@ -111,6 +118,7 @@ venv/bin/python3 -m pytest --cov=calculator
 venv/bin/python3 -m pytest --cov=calculator --cov-report=html
 ```
 Review the coverage report by opening htmlcov/index in a browser.
+
 18. Things to try before moving on:
     * Refactor your existing tests to be defined as pytest functions, without test classes
     * Experiment with other available coverage report output formats (xml, json and markdown might be good examples)
@@ -168,7 +176,9 @@ venv/bin/pip3 install -r requirements.txt
 ./populate_data.py
 ```
 Review the starting point - it is essentially the same sync/async code we worked with in lab PY07
+
 3. We will use the `timeit` library to profile the performance of our code. Performance profiling is a common form of _non-functional_ testing - code that works but is slow is still, generally, considered bad code.
+
 4. Add the following to `benchmark.py`:
 ```python
 import timeit
@@ -258,6 +268,7 @@ ansible-venv/bin/pip3 install ansible pytest pytest-cov pytest-xdist requests
 alias "ansible-test"="/home/qa/ansible-venv/bin/python3 -m ansible test"
 echo !! | tee -a ~/.bashrc
 ```
+
 2. We will also need a very particular file structure for our module development activities:
 ```bash
 mkdir -p ~/ansible_collections/custom
@@ -266,6 +277,7 @@ ansible-galaxy collection init custom.bankx
 mkdir custom/bankx/plugins/modules
 mkdir -p custom/bankx/tests/unit
 ```
+
 3. Open the `ansible_collections/custom/bankx` directory in VSCode, as this is where we will do most of our work.
 
 ##### Develop the Custom Module
@@ -417,7 +429,7 @@ the `main` function is where our Ansible-module specific logic lives. This is de
 def validate_input(module):
     ...
 ```
-The `validate_input` function is an optional helper function which is being used to ensure that the ansible module will impose restrictions on its' parameters that match those enforced on the API side by the API server itself.
+The `validate_input` function is an optional helper function which is being used to ensure that the ansible module will impose restrictions on its' parameters that match those enforced on the API side by the API server itself. Make sure to read the code and understand the logic as fully as possible before moving on.
 
 ##### Testing the Module
 5. Now that you have the module code, it is time to implement some tests. Create a new file in the `tests/unit` directory, called `test_sandbox.py`, and add the following:
@@ -494,6 +506,7 @@ complete the documentation for the remaining parameters - refer to the schema de
 cd ~/ansible_collections/custom/bankx
 ansible-galaxy collection install .
 ```
+
 11. Once the module is installed, review the documentation you created:
 ```bash
 ansible-doc custom.bankx.sandbox
